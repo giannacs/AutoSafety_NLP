@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "autosafety-nlp"
+version = "0.1.0"
+description = "Early Recall Signal Detection from Automotive Consumer Complaints"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+dependencies = [
+    # Data ingestion
+    "requests>=2.31.0",
+    "pandas>=2.1.0",
+    "numpy>=1.26.0",
+    "praw>=7.7.0",
+
+    # NLP core
+    "spacy>=3.7.0",
+    "nltk>=3.8.0",
+
+    # Transformer embeddings
+    "transformers>=4.40.0",
+    "sentence-transformers>=2.7.0",
+    "torch>=2.2.0",
+
+    # Keyword extraction
+    "keybert>=0.8.0",
+    "yake>=0.4.8",
+
+    # Topic modeling
+    "bertopic>=0.16.0",
+    "hdbscan>=0.8.33",
+    "umap-learn>=0.5.6",
+
+    # Anomaly detection & ML
+    "scikit-learn>=1.4.0",
+
+    # Visualization
+    "matplotlib>=3.8.0",
+    "plotly>=5.20.0",
+    "seaborn>=0.13.0",
+
+    # Utilities
+    "tqdm>=4.66.0",
+    "python-dotenv>=1.0.0",
+    "datasets>=2.18.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "jupyter>=1.0.0",
+    "notebook>=7.1.0",
+    "ipykernel>=6.29.0",
+    "ipywidgets>=8.1.0",
+]
+
+[tool.setuptools]
+# No installable package — this is a notebooks-only project
+packages = []
+
+[tool.setuptools.package-data]
+"*" = ["*.tex", "*.md", "*.ipynb"]
