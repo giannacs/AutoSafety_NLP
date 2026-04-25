@@ -15,29 +15,14 @@ Official recalls are reactive. There is often a gap of months or years between w
 
 ## Pipeline
 
-```
-Raw complaints
-    │
-    ▼
-01_Data_Ingestion      → data/raw/
-    │
-    ▼
-02_Preprocessing       → data/processed/complaints_clean.parquet
-    │  text cleaning · deduplication · spaCy tokenisation / lemmatisation
-    ▼
-03_NER                 → data/processed/complaints_ner.parquet
-    │  rule-based EntityRuler: COMPONENT · SYMPTOM · CONDITION · INJURY
-    ▼
-04_Keywords            (coming) YAKE + KeyBERT keyword extraction
-    ▼
-05_Topic_Modeling      (coming) BERTopic — HDBSCAN + sentence embeddings
-    ▼
-06_Sentiment           (coming) VADER urgency & sentiment scoring
-    ▼
-07_Anomaly_Detection   (coming) rolling-window volume spike detection
-    ▼
-08_Watch_List          (coming) ranked output with complaint excerpts & trends
-```
+1. Ingest Raw Complaints and Recalls
+2. Pre-process and clean
+3. Named Entity Recognition (NER) using custom, rule-based entities using SpaCy
+4. (In-progress) Keyword identification 
+5. (In-progress) Topic Modeling
+6. (In-progress) Sentiment Analysis
+7. (In-progress) Anomaly Detection
+8. (In-progress) Ranked outputs & trends
 
 ## Notebooks
 
@@ -96,24 +81,3 @@ Since the NHTSA recall database is timestamped ground truth, the pipeline is val
 2. Restrict complaints to those filed **before** the official recall date.
 3. Run the full pipeline and check whether the relevant topic cluster was flagged as anomalous.
 4. Measure **lead time** — how many months before the recall did the signal emerge?
-
-## Project Structure
-
-```
-AutoSafety_NLP/
-├── 01_Data_Ingestion.ipynb
-├── 02_Preprocessing.ipynb
-├── 03_ner.ipynb
-├── Project_Overview/
-│   └── project_overview.tex
-├── Project_Setup/
-│   ├── requirements.txt
-│   ├── setup.sh
-│   └── autosafety_nlp.toml
-├── data/
-│   ├── raw/
-│   │   ├── complaints/
-│   │   └── recalls/
-│   └── processed/
-└── figs/
-```
